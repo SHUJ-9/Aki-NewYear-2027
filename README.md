@@ -1,15 +1,8 @@
-# For Aki — New Year 2027 (Pro Programmer DSP Edition · v2.0)
+# For Aki — New Year 2027 (Pure Fireworks & Couple Silhouette Edition · v3.0)
 
-A streamlined, zero-image, **60fps mobile-optimized** New Year 2027 experience crafted for **Sharielle Kirsten (Aki)**.
+An ultra-clean, 60fps mobile-optimized New Year 2027 canvas experience crafted for **Sharielle Kirsten (Aki)**.
 
+- **Unified 60fps Canvas Scene:** Starry midnight sky, crescent moon, real-time physics fireworks (Heart, Golden Willow, Chrysanthemum, Neon Ring), shimmering water reflections, and a rim-lit silhouette of **2 people sitting side-by-side watching the fireworks together**.
 - **Soundtrack:** *You Are The One* — Serenity (Original Male Version, seamless verse-to-chorus loop)
 - **Secret Word:** `MAHAL AKI` / `MAHAL` / `AKI`
-- **Engine:** Web Audio API 2048-pt FFT · 60fps Mobile Physics Fireworks · Audio-Synced Letter Typewriter · Persistent Layered OS Dialogs · 8 Custom Glossy Animated Emojis
-- **Built by:** `~Jush :)`
-
-## Quick Start (Local PC)
-Double-click **`START_APP.bat`** or run:
-```bash
-node server.js
-```
-Then open `http://127.0.0.1:4174`.
+- **Message Stack:** 8-beat audio-synced letter-by-letter OS dialog stack with 8 glossy animated emojis + optical flash `~Jush :)` finale + Pure Fireworks View toggle.

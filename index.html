@@ -7,281 +7,66 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <div class="ambient-glow"></div>
+  <!-- Unified 60fps Fullscreen Canvas: Starry Sky + Fireworks + Water Reflection + 2 People Watching -->
+  <canvas class="sky-canvas" id="skyCanvas"></canvas>
 
-  <!-- Fullscreen 60fps Mobile-Optimized Physics Fireworks Canvas -->
-  <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
-
-  <!-- ======================== MAIN PRO PROGRAMMER WORKSPACE ======================== -->
-  <div class="workspace" id="workspace">
-    <!-- Top IDE Titlebar -->
-    <header class="titlebar">
-      <div class="titlebar-left">
-        <div class="window-dots" aria-hidden="true">
-          <span></span><span></span><span></span>
-        </div>
-        <div class="workspace-path">
-          <strong>for-aki-2027</strong> / src / <span id="activeFilePath">new_year_letter.ts</span>
-        </div>
-      </div>
-
-      <div class="titlebar-center">
-        <span>NY2027_DSP v2.0</span>
-        <span>·</span>
-        <span id="topClock">00:00.000</span>
-      </div>
-
-      <div class="titlebar-right">
-        <div class="pill" id="pillSample">
-          <span class="pill-dot"></span>
-          <span id="sampleRateText">48.0 kHz · FFT</span>
-        </div>
-        <div class="pill" id="pillOnset">
-          <span class="pill-dot"></span>
-          <span>BEAT</span>
-        </div>
-        <div class="pill" id="pillFps">60.0 FPS</div>
-      </div>
-    </header>
-
-    <!-- Main Split Grid -->
-    <main class="main-grid">
-      <!-- LEFT PANE: You Are The One Player + Real-Time DSP Scopes -->
-      <aside class="left-pane">
-        <section class="card track-card">
-          <div class="track-top">
-            <div class="art-wrap">
-              <canvas id="artCanvas" width="128" height="128"></canvas>
-            </div>
-            <div class="track-meta">
-              <div class="track-badge">● FOR SHARIELLE KIRSTEN</div>
-              <div class="track-title">You Are The One</div>
-              <div class="track-artist">Serenity (Male Version) · Loop</div>
-            </div>
-          </div>
-
-          <div class="track-progress">
-            <div class="progress-rail">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="progress-times">
-              <span id="timeElapsed">00:00</span>
-              <span id="timeTotal">01:15</span>
-            </div>
-          </div>
-
-          <div class="lyric-preview-box">
-            <div class="lyric-preview-label">
-              <span>MESSAGE BUFFER</span>
-              <span id="cueCounter">MSG 00 / 08</span>
-            </div>
-            <div class="lyric-preview-current" id="previewCurrent">ready for new year 2027...</div>
-            <div class="lyric-preview-next" id="previewNext">next: hi, aki...sorry for everything i did..</div>
-          </div>
-        </section>
-
-        <!-- Real-Time DSP Scopes -->
-        <div class="dsp-stack">
-          <section class="card scope-card">
-            <div class="card-header">
-              <span>PCM OSCILLOSCOPE</span>
-              <span class="metric" id="dbfsReadout">-96.0 dBFS</span>
-            </div>
-            <div class="scope-canvas-wrap">
-              <canvas id="scopeCanvas"></canvas>
-            </div>
-          </section>
-
-          <section class="card scope-card">
-            <div class="card-header">
-              <span>LOG-FFT SPECTRUM</span>
-              <span class="metric" id="centroidReadout">0 Hz</span>
-            </div>
-            <div class="scope-canvas-wrap">
-              <canvas id="fftCanvas"></canvas>
-            </div>
-          </section>
-        </div>
-
-        <!-- Band Energy & Telemetry -->
-        <section class="card telemetry-card">
-          <div class="band-meters">
-            <div class="meter-row">
-              <span>SUB-BASS</span>
-              <div class="meter-bar"><div class="meter-fill sub" id="meterSub"></div></div>
-              <span class="meter-val" id="valSub">0.00</span>
-            </div>
-            <div class="meter-row">
-              <span>MID-VOC</span>
-              <div class="meter-bar"><div class="meter-fill mid" id="meterMid"></div></div>
-              <span class="meter-val" id="valMid">0.00</span>
-            </div>
-            <div class="meter-row">
-              <span>AIR-PRES</span>
-              <div class="meter-bar"><div class="meter-fill air" id="meterAir"></div></div>
-              <span class="meter-val" id="valAir">0.00</span>
-            </div>
-          </div>
-
-          <div class="telemetry-grid">
-            <div class="stat-cell">
-              <div class="stat-label">YEAR</div>
-              <div class="stat-value">2027</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-label">STACK FX</div>
-              <div class="stat-value" id="statMode">PILE UP</div>
-            </div>
-            <div class="stat-cell">
-              <div class="stat-label">THEME</div>
-              <div class="stat-value" id="statTheme">DARK</div>
-            </div>
-          </div>
-        </section>
-      </aside>
-
-      <!-- RIGHT PANE: Clean 2-Tab Pro IDE (Animated Letter · Full Message) + Telemetry -->
-      <section class="right-pane">
-        <div class="editor-section">
-          <div class="editor-tabs">
-            <div class="tabs-list" role="tablist">
-              <button class="tab active" data-view="letter" role="tab">
-                <span class="tab-icon ts">TS</span>
-                <span>new_year_letter.ts</span>
-              </button>
-              <button class="tab" data-view="fullletter" role="tab">
-                <span class="tab-icon md">MD</span>
-                <span>full_message.md</span>
-              </button>
-            </div>
-            <div class="editor-meta" id="editorCursor">Ln 31, Col 7 · UTF-8 · For Aki</div>
-          </div>
-
-          <!-- VIEW 1: Live IDE Code View (Background for Pile-Up Letter Dialogs) -->
-          <div class="tab-panel active" id="panel-letter">
-            <div class="code-scroll" id="codeContainer"></div>
-          </div>
-
-          <!-- VIEW 2: Clean Complete Uninterrupted Letter View -->
-          <div class="tab-panel" id="panel-fullletter">
-            <div class="scroll-content">
-              <article class="letter-paper">
-                <div class="letter-kicker">NEW YEAR 2027 · PRIVATE MESSAGE FOR SHARIELLE KIRSTEN</div>
-                <h2 class="letter-heading">Happy New Year, Aki 🎆</h2>
-                <div class="letter-divider"></div>
-                <p class="letter-p" id="fullLetterP1"></p>
-                <p class="letter-p letter-p-close" id="fullLetterP2"></p>
-                <div class="letter-actions-row">
-                  <button class="pro-btn pro-btn-primary" id="btnReplayFromLetter">▶ REPLAY ANIMATED LETTER</button>
-                  <button class="pro-btn pro-btn-secondary" id="btnFireworkFromLetter">🎆 LAUNCH FIREWORKS</button>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-
-        <!-- Bottom Live Telemetry Console -->
-        <div class="terminal-section">
-          <div class="terminal-header">
-            <div class="terminal-tabs">
-              <span class="active">NY2027 TELEMETRY</span>
-              <span>AUDIO DSP</span>
-              <span>FIREWORKS ENGINE</span>
-            </div>
-            <span id="termStatus">PID 2027 · STANDBY</span>
-          </div>
-          <div class="terminal-body" id="terminalBody"></div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Bottom Statusbar -->
-    <footer class="statusbar">
-      <div class="status-group">
-        <span class="status-chip branch">⎇ new-year-2027</span>
-        <span class="status-chip">0 errors · Coded by ~Jush :)</span>
-        <span class="status-chip" id="statusAudioState">AUDIO: STANDBY</span>
-      </div>
-      <div class="status-group">
-        <span class="status-chip">Hover/Tap bottom or press H for Dock</span>
-        <span class="status-chip">You Are The One (Male Loop) · 2048-pt FFT</span>
-      </div>
-    </footer>
-  </div>
-
-  <!-- Lightweight GPU Sparkle FX Canvas -->
-  <canvas class="fx-canvas" id="fxCanvas"></canvas>
-
-  <!-- Center Layered OS Dialog Stage -->
-  <div class="dialog-stage" id="dialogStage"></div>
-
-  <!-- Pro Organized Floating Command Dock -->
-  <nav class="command-dock hidden" id="commandDock" aria-label="New Year Command Dock">
-    <div class="dock-group">
-      <button class="dock-btn dock-btn-primary" id="dockPlay" title="Play / Pause Music (Space)">
-        <svg class="dock-icon" id="dockPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-        <span class="dock-label" id="dockPlayLabel">Play</span>
-        <span class="dock-kbd">SPC</span>
-      </button>
-
-      <button class="dock-btn" id="dockReplay" title="Replay Letter (R)">
-        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        <span class="dock-label">Replay</span>
-        <span class="dock-kbd">R</span>
-      </button>
-
-      <button class="dock-btn" id="dockFirework" title="Launch Fireworks Salvo (W)">
-        <span class="dock-emoji">🎆</span>
-        <span class="dock-label">Fireworks</span>
-        <span class="dock-kbd">W</span>
-      </button>
+  <!-- Lightweight Top Minimal Pro Telemetry Bar (Clean, whisper-thin, never blocks fireworks!) -->
+  <header class="top-hud hidden" id="topHud">
+    <div class="hud-left">
+      <span class="hud-dot"></span>
+      <span class="hud-title">You Are The One</span>
+      <span class="hud-sub">· Serenity (Male Loop)</span>
     </div>
 
-    <div class="dock-divider"></div>
-
-    <div class="dock-group">
-      <div class="seg-control" id="dockModeSeg" data-active="0">
-        <div class="seg-thumb"></div>
-        <button class="seg-opt active" data-mode="pile">Pile Up</button>
-        <button class="seg-opt" data-mode="ascend">Glow Up</button>
+    <div class="hud-right">
+      <div class="hud-eq" id="hudEq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
       </div>
+      <span class="hud-clock" id="hudClock">00:00</span>
+      <button class="hud-mini-btn" id="btnPureView" title="Pure Fireworks View (V)">Pure View</button>
+    </div>
+  </header>
 
-      <div class="seg-control" id="dockThemeSeg" data-active="0">
-        <div class="seg-thumb"></div>
-        <button class="seg-opt active" data-theme="dark">Dark</button>
-        <button class="seg-opt" data-theme="light">Light</button>
-      </div>
+  <!-- Tiny Restore Pill when in Pure Fireworks View (ONLY fireworks + 2 people!) -->
+  <button class="pure-exit-pill hidden" id="btnExitPure">✦ Show Controls</button>
+
+  <!-- Floating Layered OS Dialog Stage (Positioned cleanly in upper-middle sky so the 2 people below stay 100% visible!) -->
+  <div class="dialog-stage hidden" id="dialogStage"></div>
+
+  <!-- Minimal Clean Floating Command Dock (Auto-hides smoothly; hover/tap bottom or press H) -->
+  <nav class="command-dock hidden" id="commandDock" aria-label="Controls">
+    <button class="dock-btn dock-btn-primary" id="dockPlay" title="Play / Pause (Space)">
+      <svg class="dock-icon" id="dockPlayIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      <span id="dockPlayLabel">Play</span>
+    </button>
+
+    <button class="dock-btn" id="dockReplay" title="Replay Message (R)">↻ Replay</button>
+    <button class="dock-btn" id="dockFirework" title="Launch Fireworks (W)">🎆 Salvo</button>
+
+    <div class="seg-control" id="dockModeSeg" data-active="0">
+      <div class="seg-thumb"></div>
+      <button class="seg-opt active" data-mode="pile">Pile Up</button>
+      <button class="seg-opt" data-mode="ascend">Glow Up</button>
     </div>
 
-    <div class="dock-divider"></div>
-
-    <div class="dock-group">
-      <button class="dock-btn dock-icon-only" id="dockWaiting" title="Back to Fireworks Countdown">
-        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5"/><path d="M9 2h6"/></svg>
-      </button>
-      <button class="dock-btn dock-icon-only" id="dockFullscreen" title="Fullscreen (F)">
-        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
-      </button>
-      <button class="dock-btn dock-icon-only" id="dockHide" title="Hide Dock (H)">
-        <svg class="dock-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
-      </button>
-    </div>
+    <button class="dock-btn" id="dockFullLetter" title="Read Full Message">✉ Letter</button>
+    <button class="dock-btn" id="dockWaiting" title="Fireworks Countdown">⏳ 2027</button>
+    <button class="dock-btn" id="dockPure" title="Pure Fireworks & Couple View (V)">✨ Pure</button>
   </nav>
 
-  <!-- ======================== STAGE 1: PRO PROGRAMMER AUTH GATE ======================== -->
-  <div class="overlay-screen" id="authOverlay">
+  <!-- ======================== STAGE 1: PRO MINIMAL SECRET-KEY AUTH ======================== -->
+  <div class="center-stage" id="authOverlay">
     <div class="beam-card">
       <div class="card-beam" aria-hidden="true"></div>
       <div class="beam-inner">
         <div class="kicker">
           <span class="kicker-dot"></span>
-          PRIVATE NEW YEAR ACCESS · 2027
+          FOR SHARIELLE KIRSTEN · NEW YEAR 2027
         </div>
-        <h1 class="auth-title">Sharielle Kirsten</h1>
-        <p class="auth-sub">Specially coded for you, Aki. Enter our secret word to start the New Year fireworks &amp; music.</p>
+        <h1 class="auth-title">Hi, Aki</h1>
+        <p class="auth-sub">Enter our secret word to watch the New Year fireworks together.</p>
 
         <div class="auth-field">
-          <label for="secretInput">SECRET_KEY</label>
           <div class="input-box">
             <span class="prompt-chevron">&gt;_</span>
             <input id="secretInput" type="text" placeholder="Type our secret word..." autocomplete="off" spellcheck="false" />
@@ -291,50 +76,68 @@
 
         <button class="pro-btn pro-btn-primary pro-btn-full" id="btnUnlock">
           <span class="btn-shimmer"></span>
-          <span>UNLOCK NEW YEAR 2027</span>
-          <span class="btn-chip">ENTER</span>
+          <span>ENTER NEW YEAR 2027</span>
         </button>
 
-        <div class="auth-foot">SOUNDTRACK: YOU ARE THE ONE (MALE LOOP) · ~JUSH :)</div>
+        <div class="auth-foot">YOU ARE THE ONE (MALE LOOP) · CODED BY ~JUSH :)</div>
       </div>
     </div>
   </div>
 
-  <!-- ======================== STAGE 2: FIREWORKS WAITING TIME & COUNTDOWN ======================== -->
-  <div class="overlay-screen hidden" id="waitingOverlay">
-    <div class="waiting-wrap">
+  <!-- ======================== STAGE 2: CLEAN FIREWORKS WAITING VIEW (95% OPEN SKY + 2 PEOPLE!) ======================== -->
+  <div class="waiting-hud hidden" id="waitingOverlay">
+    <div class="waiting-top">
       <div class="waiting-badge">
         <span class="kicker-dot"></span>
-        <span id="waitingStatusText">NEW YEAR 2027 · FIREWORKS WAITING TIME</span>
-      </div>
-      <h1 class="waiting-title">Happy New Year, Aki</h1>
-      <p class="waiting-sub" id="waitingSub">Watch the fireworks &amp; listen to You Are The One while waiting for midnight — or tap anywhere on the sky to launch fireworks.</p>
-
-      <div class="cd-grid" id="cdGrid">
-        <div class="cd-card"><span class="cd-val" id="cdD">00</span><span class="cd-lbl">DAYS</span></div>
-        <div class="cd-card"><span class="cd-val" id="cdH">00</span><span class="cd-lbl">HOURS</span></div>
-        <div class="cd-card"><span class="cd-val" id="cdM">00</span><span class="cd-lbl">MINS</span></div>
-        <div class="cd-card"><span class="cd-val" id="cdS">00</span><span class="cd-lbl">SECS</span></div>
+        <span id="waitingStatusText">WAITING FOR 2027 · TAP SKY FOR FIREWORKS</span>
       </div>
 
-      <div class="drop-counter hidden" id="dropCounter">
-        <div class="drop-num" id="dropNum">5</div>
-        <div class="drop-label">LAUNCHING NEW YEAR MESSAGE...</div>
+      <div class="cd-strip" id="cdGrid">
+        <div class="cd-unit"><span class="cd-val" id="cdD">00</span><span class="cd-lbl">D</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-val" id="cdH">00</span><span class="cd-lbl">H</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-val" id="cdM">00</span><span class="cd-lbl">M</span></div>
+        <span class="cd-sep">:</span>
+        <div class="cd-unit"><span class="cd-val" id="cdS">00</span><span class="cd-lbl">S</span></div>
       </div>
+    </div>
 
-      <div class="waiting-actions" id="waitingActions">
-        <button class="pro-btn pro-btn-primary" id="btnOpenNow">
-          <span class="btn-shimmer"></span>
-          <span>▶ OPEN MY MESSAGE (5s DROP)</span>
-        </button>
-        <button class="pro-btn pro-btn-secondary" id="btnSalvo">
-          <span>🎆 LAUNCH FIREWORKS</span>
-        </button>
-      </div>
+    <!-- Dramatic 5-4-3-2-1 center drop counter -->
+    <div class="drop-counter hidden" id="dropCounter">
+      <div class="drop-num" id="dropNum">5</div>
+      <div class="drop-label">HAPPY NEW YEAR 2027</div>
+    </div>
+
+    <!-- Clean bottom action pills floating lightly above the corner -->
+    <div class="waiting-bottom" id="waitingActions">
+      <button class="pro-btn pro-btn-primary" id="btnOpenNow">
+        <span class="btn-shimmer"></span>
+        <span>▶ OPEN MY MESSAGE</span>
+      </button>
+      <button class="pro-btn pro-btn-glass" id="btnSalvo">🎆 Fireworks</button>
     </div>
   </div>
 
-  <!-- ======================== STAGE 3: PRO OPTICAL FLASH + "~Jush :)" FINALE ======================== -->
+  <!-- ======================== FULL MESSAGE MODAL (OPTIONAL CLEAN READ) ======================== -->
+  <div class="center-stage hidden" id="fullLetterModal">
+    <article class="letter-paper">
+      <div class="letter-top-row">
+        <span class="letter-kicker">NEW YEAR 2027 · FOR AKI</span>
+        <button class="close-x" id="btnCloseLetter" aria-label="Close">✕</button>
+      </div>
+      <h2 class="letter-heading">Happy New Year, Aki 🎆</h2>
+      <div class="letter-divider"></div>
+      <p class="letter-p" id="fullLetterP1"></p>
+      <p class="letter-p letter-p-close" id="fullLetterP2"></p>
+      <div class="letter-actions-row">
+        <button class="pro-btn pro-btn-primary" id="btnReplayFromLetter">▶ Replay Animated</button>
+        <button class="pro-btn pro-btn-glass" id="btnPureFromLetter">✨ Watch Fireworks</button>
+      </div>
+    </article>
+  </div>
+
+  <!-- ======================== PRO OPTICAL FLASH + "~Jush :)" FINALE ======================== -->
   <div class="flash-layer" id="flashLayer" aria-hidden="true">
     <div class="flash-flare"></div>
   </div>
@@ -355,8 +158,9 @@
       <span>2027</span>
     </div>
     <div class="credit-actions">
-      <button class="pro-btn pro-btn-primary" id="btnCreditReadFull">Read Full Message</button>
-      <button class="pro-btn pro-btn-secondary" id="btnCreditReplay">Replay ↻</button>
+      <button class="pro-btn pro-btn-primary" id="btnCreditPure">✨ Watch Fireworks</button>
+      <button class="pro-btn pro-btn-glass" id="btnCreditReadFull">✉ Full Message</button>
+      <button class="pro-btn pro-btn-glass" id="btnCreditReplay">↻ Replay</button>
     </div>
   </div>
 
