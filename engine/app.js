@@ -26,6 +26,8 @@ const cdS = document.getElementById('cdS');
 const dropCounter = document.getElementById('dropCounter');
 const dropNum = document.getElementById('dropNum');
 const waitingActions = document.getElementById('waitingActions');
+const lockedMsgPill = document.getElementById('lockedMsgPill');
+const btnOpenNow = document.getElementById('btnOpenNow');
 
 const dialogStage = document.getElementById('dialogStage');
 const commandDock = document.getElementById('commandDock');
@@ -301,6 +303,7 @@ function enterWaitingRoom() {
   cdGrid.classList.remove('hidden');
   waitingActions.classList.remove('hidden');
   dropCounter.classList.add('hidden');
+  syncLockUI();
 
   scene.setIntensity('waiting');
   scene.launchSalvo(5);
@@ -322,6 +325,7 @@ function enterPureFireworksView() {
 }
 
 function startFiveSecondDrop() {
+  if (!isNewYearReached()) return;
   if (state.dropInterval) clearInterval(state.dropInterval);
   cdGrid.classList.add('hidden');
   waitingActions.classList.add('hidden');
@@ -363,6 +367,10 @@ function launchExperienceWithFlash() {
 }
 
 function startLetterTimeline() {
+  if (!isNewYearReached()) {
+    enterWaitingRoom();
+    return;
+  }
   fullLetterModal.classList.add('hidden');
   creditOverlay.classList.remove('visible');
   btnExitPure.classList.add('hidden');
@@ -416,12 +424,25 @@ function syncModeUI() {
   updateDialogStates();
 }
 
-// ======================== REAL-TIME MIDNIGHT COUNTDOWN ========================
+// ======================== REAL-TIME MIDNIGHT LOCK & COUNTDOWN ========================
 const TARGET_MIDNIGHT_MS = new Date(TRACK_META.targetDateIso).getTime();
+const PREVIEW_UNLOCKED = new URLSearchParams(window.location.search).get('preview') === '1';
+
+function isNewYearReached() {
+  return PREVIEW_UNLOCKED || Date.now() >= TARGET_MIDNIGHT_MS;
+}
+
+function syncLockUI() {
+  const unlocked = isNewYearReached();
+  lockedMsgPill.classList.toggle('hidden', unlocked);
+  btnOpenNow.classList.toggle('hidden', !unlocked);
+}
 
 function updateNewYearCountdown() {
   if (state.stage !== 'waiting' || state.dropInterval) return;
   const diff = TARGET_MIDNIGHT_MS - Date.now();
+  syncLockUI();
+
   if (diff <= 0) {
     cdD.textContent = '00';
     cdH.textContent = '00';
@@ -434,6 +455,8 @@ function updateNewYearCountdown() {
     }
     return;
   }
+
+  waitingStatusText.textContent = 'WAITING FOR 2027 · TAP SKY FOR FIREWORKS';
   cdD.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
   cdH.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
   cdM.textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
@@ -581,11 +604,15 @@ window.addEventListener('keydown', (e) => {
   if (e.repeat || document.activeElement === secretInput) return;
   const k = e.key.toLowerCase();
   if (e.code === 'Space' && state.stage !== 'auth') { e.preventDefault(); togglePlayPause(); }
-  else if (k === 'r' && state.stage !== 'auth') startLetterTimeline();
+  else if (k === 'r' && state.stage !== 'auth' && isNewYearReached()) startLetterTimeline();
   else if (k === 'w') scene.launchSalvo(5);
   else if (k === 'v' && state.stage !== 'auth') {
-    if (state.stage === 'pure') btnExitPure.click();
-    else enterPureFireworksView();
+    if (state.stage === 'pure') {
+      if (isNewYearReached()) btnExitPure.click();
+      else enterWaitingRoom();
+    } else {
+      enterPureFireworksView();
+    }
   } else if (k === '1') { state.exitMode = 'pile'; syncModeUI(); }
   else if (k === '2') { state.exitMode = 'ascend'; syncModeUI(); }
   else if (k === 'h' && state.stage === 'experience') commandDock.classList.toggle('hidden');

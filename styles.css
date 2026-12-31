@@ -336,11 +336,30 @@ html, body {
 .waiting-bottom {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: center;
   gap: 10px;
   pointer-events: auto;
 }
 .waiting-bottom.hidden { display: none; }
+
+.locked-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(8, 12, 24, 0.72);
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.05em;
+  color: #fef08a;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+.locked-pill.hidden,
+.pro-btn.hidden { display: none; }
 
 /* ======================== FLOATING LAYERED DIALOG STAGE (UPPER-MID SKY, COUPLE ALWAYS VISIBLE BELOW!) ======================== */
 .dialog-stage {
