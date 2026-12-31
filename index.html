@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>For Aki — New Year 2027 · ~Jush :)</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
   <div class="ambient-glow"></div>
 
-  <!-- Fullscreen 60fps Physics Fireworks Sky Canvas -->
+  <!-- Fullscreen 60fps Mobile-Optimized Physics Fireworks Canvas -->
   <canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
   <!-- ======================== MAIN PRO PROGRAMMER WORKSPACE ======================== -->
@@ -26,7 +26,7 @@
       </div>
 
       <div class="titlebar-center">
-        <span>NY2027_DSP v1.0</span>
+        <span>NY2027_DSP v2.0</span>
         <span>·</span>
         <span id="topClock">00:00.000</span>
       </div>
@@ -34,7 +34,7 @@
       <div class="titlebar-right">
         <div class="pill" id="pillSample">
           <span class="pill-dot"></span>
-          <span id="sampleRateText">48.0 kHz · 2048-pt FFT</span>
+          <span id="sampleRateText">48.0 kHz · FFT</span>
         </div>
         <div class="pill" id="pillOnset">
           <span class="pill-dot"></span>
@@ -46,12 +46,12 @@
 
     <!-- Main Split Grid -->
     <main class="main-grid">
-      <!-- LEFT PANE: Through The Years Player + Real-Time DSP Scopes -->
+      <!-- LEFT PANE: You Are The One Player + Real-Time DSP Scopes -->
       <aside class="left-pane">
         <section class="card track-card">
           <div class="track-top">
             <div class="art-wrap">
-              <canvas id="artCanvas" width="160" height="160"></canvas>
+              <canvas id="artCanvas" width="128" height="128"></canvas>
             </div>
             <div class="track-meta">
               <div class="track-badge">● FOR SHARIELLE KIRSTEN</div>
@@ -84,7 +84,7 @@
         <div class="dsp-stack">
           <section class="card scope-card">
             <div class="card-header">
-              <span>TIME-DOMAIN PCM OSCILLOSCOPE</span>
+              <span>PCM OSCILLOSCOPE</span>
               <span class="metric" id="dbfsReadout">-96.0 dBFS</span>
             </div>
             <div class="scope-canvas-wrap">
@@ -94,7 +94,7 @@
 
           <section class="card scope-card">
             <div class="card-header">
-              <span>LOG-FFT SPECTRUM (32Hz – 16kHz)</span>
+              <span>LOG-FFT SPECTRUM</span>
               <span class="metric" id="centroidReadout">0 Hz</span>
             </div>
             <div class="scope-canvas-wrap">
@@ -140,7 +140,7 @@
         </section>
       </aside>
 
-      <!-- RIGHT PANE: Multi-Tab Pro IDE (Letter Engine · Memories · MLBB Duo) + Telemetry -->
+      <!-- RIGHT PANE: Clean 2-Tab Pro IDE (Animated Letter · Full Message) + Telemetry -->
       <section class="right-pane">
         <div class="editor-section">
           <div class="editor-tabs">
@@ -153,16 +153,8 @@
                 <span class="tab-icon md">MD</span>
                 <span>full_message.md</span>
               </button>
-              <button class="tab" data-view="memories" role="tab">
-                <span class="tab-icon tsx">TSX</span>
-                <span>memories.tsx</span>
-              </button>
-              <button class="tab" data-view="mlbb" role="tab">
-                <span class="tab-icon rs">ML</span>
-                <span>mlbb_duo.ts</span>
-              </button>
             </div>
-            <div class="editor-meta" id="editorCursor">Ln 33, Col 7 · UTF-8 · For Aki</div>
+            <div class="editor-meta" id="editorCursor">Ln 31, Col 7 · UTF-8 · For Aki</div>
           </div>
 
           <!-- VIEW 1: Live IDE Code View (Background for Pile-Up Letter Dialogs) -->
@@ -174,7 +166,7 @@
           <div class="tab-panel" id="panel-fullletter">
             <div class="scroll-content">
               <article class="letter-paper">
-                <div class="letter-kicker">NEW YEAR 2027 · PRIVATE LETTER FOR SHARIELLE KIRSTEN</div>
+                <div class="letter-kicker">NEW YEAR 2027 · PRIVATE MESSAGE FOR SHARIELLE KIRSTEN</div>
                 <h2 class="letter-heading">Happy New Year, Aki 🎆</h2>
                 <div class="letter-divider"></div>
                 <p class="letter-p" id="fullLetterP1"></p>
@@ -184,47 +176,6 @@
                   <button class="pro-btn pro-btn-secondary" id="btnFireworkFromLetter">🎆 LAUNCH FIREWORKS</button>
                 </div>
               </article>
-            </div>
-          </div>
-
-          <!-- VIEW 3: Our Precious Memories (13 Real Photos from SHUJ-9/Aki-) -->
-          <div class="tab-panel" id="panel-memories">
-            <div class="scroll-content">
-              <div class="section-head">
-                <h2>Our Precious Memories 📸</h2>
-                <p>Moments frozen in time — carrying every one of them into 2027</p>
-              </div>
-              <div class="photo-grid" id="photoGrid"></div>
-            </div>
-          </div>
-
-          <!-- VIEW 4: Her Favorite Game — Mobile Legends Duo -->
-          <div class="tab-panel" id="panel-mlbb">
-            <div class="scroll-content">
-              <div class="section-head">
-                <h2>Her Favorite Game 🎮</h2>
-                <p>Mobile Legends: Bang Bang · My favorite duo partner in-game and in real life</p>
-              </div>
-
-              <div class="ml-profile-card">
-                <div class="ml-avatar">🎮</div>
-                <div class="ml-info">
-                  <div class="ml-ign">-ash</div>
-                  <div class="ml-desc">Support Main · Pangasinan · Angela No.1 San Pedro East</div>
-                </div>
-                <span class="ml-badge">★ DUO PARTNER</span>
-              </div>
-
-              <div class="sub-label">HER HEROES</div>
-              <div class="hero-grid" id="heroGrid"></div>
-
-              <div class="sub-label">OUR ML MEMORIES TOGETHER</div>
-              <div class="ml-grid" id="mlGrid"></div>
-
-              <blockquote class="duo-quote">
-                "My favorite duo partner — not just in Mobile Legends, but in everything. Every match with you is a memory I keep. I love how you always protect me in-game the same way you make me feel safe in real life. 💕"
-                <footer>— Jush / Sendoh ♥</footer>
-              </blockquote>
             </div>
           </div>
         </div>
@@ -248,20 +199,20 @@
     <footer class="statusbar">
       <div class="status-group">
         <span class="status-chip branch">⎇ new-year-2027</span>
-        <span class="status-chip">0 errors · Made with love by Jush</span>
+        <span class="status-chip">0 errors · Coded by ~Jush :)</span>
         <span class="status-chip" id="statusAudioState">AUDIO: STANDBY</span>
       </div>
       <div class="status-group">
-        <span class="status-chip">Hover/Tap bottom or press H for Dock · Click sky for Fireworks</span>
+        <span class="status-chip">Hover/Tap bottom or press H for Dock</span>
         <span class="status-chip">You Are The One (Male Loop) · 2048-pt FFT</span>
       </div>
     </footer>
   </div>
 
-  <!-- Ascending Glow-Out / Sparkle FX Canvas -->
+  <!-- Lightweight GPU Sparkle FX Canvas -->
   <canvas class="fx-canvas" id="fxCanvas"></canvas>
 
-  <!-- Center Layered OS Dialog Stage (Only active on Tab 1: new_year_letter.ts) -->
+  <!-- Center Layered OS Dialog Stage -->
   <div class="dialog-stage" id="dialogStage"></div>
 
   <!-- Pro Organized Floating Command Dock -->
@@ -327,7 +278,7 @@
           PRIVATE NEW YEAR ACCESS · 2027
         </div>
         <h1 class="auth-title">Sharielle Kirsten</h1>
-        <p class="auth-sub">Specially engineered &amp; coded for you, Aki. Enter our secret word to start the New Year fireworks &amp; music.</p>
+        <p class="auth-sub">Specially coded for you, Aki. Enter our secret word to start the New Year fireworks &amp; music.</p>
 
         <div class="auth-field">
           <label for="secretInput">SECRET_KEY</label>
@@ -344,7 +295,7 @@
           <span class="btn-chip">ENTER</span>
         </button>
 
-        <div class="auth-foot">SOUNDTRACK: YOU ARE THE ONE (MALE LOOP) · BUILT BY JUSH :)</div>
+        <div class="auth-foot">SOUNDTRACK: YOU ARE THE ONE (MALE LOOP) · ~JUSH :)</div>
       </div>
     </div>
   </div>
@@ -366,7 +317,6 @@
         <div class="cd-card"><span class="cd-val" id="cdS">00</span><span class="cd-lbl">SECS</span></div>
       </div>
 
-      <!-- Dramatic 5-4-3-2-1 Finale Drop Counter (replaces grid during final drop) -->
       <div class="drop-counter hidden" id="dropCounter">
         <div class="drop-num" id="dropNum">5</div>
         <div class="drop-label">LAUNCHING NEW YEAR MESSAGE...</div>
@@ -375,7 +325,7 @@
       <div class="waiting-actions" id="waitingActions">
         <button class="pro-btn pro-btn-primary" id="btnOpenNow">
           <span class="btn-shimmer"></span>
-          <span>▶ OPEN MY MESSAGE (5s FIREWORKS DROP)</span>
+          <span>▶ OPEN MY MESSAGE (5s DROP)</span>
         </button>
         <button class="pro-btn pro-btn-secondary" id="btnSalvo">
           <span>🎆 LAUNCH FIREWORKS</span>
@@ -405,17 +355,9 @@
       <span>2027</span>
     </div>
     <div class="credit-actions">
-      <button class="pro-btn pro-btn-primary" id="btnCreditReadFull">Read Full Letter</button>
-      <button class="pro-btn pro-btn-secondary" id="btnCreditMemories">Our Memories 📸</button>
+      <button class="pro-btn pro-btn-primary" id="btnCreditReadFull">Read Full Message</button>
       <button class="pro-btn pro-btn-secondary" id="btnCreditReplay">Replay ↻</button>
     </div>
-  </div>
-
-  <!-- Photo Lightbox -->
-  <div class="lightbox" id="lightbox">
-    <button class="lb-close" id="lbClose" aria-label="Close photo">✕</button>
-    <img id="lbImg" src="" alt="" />
-    <div class="lb-cap" id="lbCap"></div>
   </div>
 
   <audio id="audioEl" src="./assets/you_are_the_one_male.mp3" preload="auto" loop crossorigin="anonymous"></audio>

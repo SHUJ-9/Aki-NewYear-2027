@@ -1,7 +1,6 @@
 /**
  * For Sharielle Kirsten (Aki) — New Year 2027 Pro Programmer Edition
- * Exact heartfelt message from Jush, synced timeline, IDE source code,
- * and memories loaded directly from SHUJ-9/Aki-.
+ * Streamlined, zero-image, 60fps mobile-optimized architecture.
  */
 
 export const PASSWORDS = ['MAHAL AKI', 'MAHAL', 'AKI'];
@@ -16,7 +15,6 @@ export const TRACK_META = {
   targetDateIso: '2027-01-01T00:00:00+08:00',
 };
 
-// Exact verbatim New Year message from Jush broken into 8 emotional letter-by-letter beats
 export const FULL_LETTER_TEXT = [
   'hi, aki...sorry for everything i did..mahal kita palagi alam mo naman yun mahal kita kahit nauubos nako minsan sa action mo sa mga sinabi mong mali nitong nakaraan napatawad naman na kita, pero sana bumawi kana sakin at sana malaman mo na paano ako mahalin sa paraan na gusto ko',
   'yun lang mag pagaling ka mahal na mahal kita happy new year........-Jush:)',
@@ -32,9 +30,8 @@ export const MESSAGE_CUES = [
     text: 'hi, aki...sorry for everything i did..',
     tag: 'APOLOGY_INIT',
     emoji: 'tearyEyes',
-    motion: 'softBloom',
     highlights: ['aki...sorry', 'sorry', 'everything'],
-    codeLine: 33,
+    codeLine: 31,
     isDrop: false,
   },
   {
@@ -46,9 +43,8 @@ export const MESSAGE_CUES = [
     text: 'mahal kita palagi alam mo naman yun',
     tag: 'ALWAYS_TRUE',
     emoji: 'smilingHearts',
-    motion: 'vocalSwell',
     highlights: ['mahal', 'kita', 'palagi'],
-    codeLine: 34,
+    codeLine: 32,
     isDrop: false,
   },
   {
@@ -60,9 +56,8 @@ export const MESSAGE_CUES = [
     text: 'mahal kita kahit nauubos nako minsan sa action mo',
     tag: 'HONEST_HEART',
     emoji: 'heartFire',
-    motion: 'powerSurge',
     highlights: ['mahal', 'kita', 'nauubos'],
-    codeLine: 35,
+    codeLine: 33,
     isDrop: true,
   },
   {
@@ -74,9 +69,8 @@ export const MESSAGE_CUES = [
     text: 'sa mga sinabi mong mali nitong nakaraan',
     tag: 'PAST_CHAPTER',
     emoji: 'hourglass',
-    motion: 'horizonWide',
     highlights: ['mali', 'nakaraan'],
-    codeLine: 36,
+    codeLine: 34,
     isDrop: false,
   },
   {
@@ -88,9 +82,8 @@ export const MESSAGE_CUES = [
     text: 'napatawad naman na kita, pero sana bumawi kana sakin',
     tag: 'FORGIVENESS',
     emoji: 'unbreakableShield',
-    motion: 'shieldLock',
     highlights: ['napatawad', 'bumawi'],
-    codeLine: 37,
+    codeLine: 35,
     isDrop: true,
   },
   {
@@ -102,9 +95,8 @@ export const MESSAGE_CUES = [
     text: 'at sana malaman mo na paano ako mahalin sa paraan na gusto ko',
     tag: 'LOVE_LANGUAGE',
     emoji: 'loveMessage',
-    motion: 'dofReveal',
     highlights: ['mahalin', 'paraan', 'gusto'],
-    codeLine: 38,
+    codeLine: 36,
     isDrop: false,
   },
   {
@@ -116,9 +108,8 @@ export const MESSAGE_CUES = [
     text: 'yun lang mag pagaling ka mahal na mahal kita',
     tag: 'GET_WELL_LOVE',
     emoji: 'sparklingHeart',
-    motion: 'softBloom',
     highlights: ['pagaling', 'mahal', 'kita'],
-    codeLine: 39,
+    codeLine: 37,
     isDrop: true,
   },
   {
@@ -130,10 +121,9 @@ export const MESSAGE_CUES = [
     text: 'happy new year........-Jush:)',
     tag: 'NEW_YEAR_2027',
     emoji: 'newYearFirework',
-    motion: 'finaleBloom',
     highlights: ['happy', 'new', 'year........-jush:)'],
     stretchTail: true,
-    codeLine: 40,
+    codeLine: 38,
     isDrop: true,
   },
 ];
@@ -156,6 +146,7 @@ export const IDE_SOURCE_LINES = [
   `  soundtrack: 'You Are The One — Serenity (Male Loop)',`,
   `  targetMidnight: '2027-01-01T00:00:00+08:00',`,
   `  stackPolicy: 'PERSISTENT_PILE_UP',`,
+  `  renderTarget: '60FPS_MOBILE_GPU',`,
   `});`,
   ``,
   `export class NewYearForAkiEngine {`,
@@ -168,9 +159,6 @@ export const IDE_SOURCE_LINES = [
   `    await this.audio.lockHardwareClock({ fftSize: 2048 });`,
   ``,
   `    const nodes: readonly NewYearMessageNode[] = [`,
-  `      // Heartfelt New Year 2027 letter from Jush to Aki`,
-  `      // Real-time letter-by-letter typewriter + matched glossy emojis`,
-  `      // Every message piles cleanly behind — nothing is erased`,
   `      { id: '0xNY01', tSec:  0.6, emoji: 'teary',   tag: 'APOLOGY',  msg: "hi, aki...sorry for everything i did.." },`,
   `      { id: '0xNY02', tSec:  6.3, emoji: 'smiling', tag: 'ALWAYS',   msg: "mahal kita palagi alam mo naman yun" },`,
   `      { id: '0xNY03', tSec: 12.2, emoji: 'fire',    tag: 'HONEST',   msg: "mahal kita kahit nauubos nako minsan sa action mo" },`,
@@ -185,57 +173,9 @@ export const IDE_SOURCE_LINES = [
   `      const cue = this.resolveNode(frame.elapsedSec, nodes);`,
   `      if (cue && !this.wm.hasSpawned(cue.id)) {`,
   `        this.wm.pushLayeredDialog(cue);`,
-  `        if (cue.id === '0xNY08') this.sky.launchGrandSalvo(7);`,
+  `        if (cue.id === '0xNY08') this.sky.launchGrandSalvo(6);`,
   `      }`,
   `    }`,
   `  }`,
   `}`,
-];
-
-const AKI_CDN = 'https://shuj-9.github.io/Aki-';
-
-export const PHOTOS = [
-  { src: `${AKI_CDN}/photo2.jpg`,  title: 'With Her Bestie 💚',       desc: 'Always surrounded by good people — just like you' },
-  { src: `${AKI_CDN}/photo3.jpg`,  title: 'Summer Vibes ☀️',          desc: 'Looking gorgeous kahit casual lang' },
-  { src: `${AKI_CDN}/photo4.jpg`,  title: "She's Always Stunning 🩶", desc: 'Mask man o wala, maganda ka talaga' },
-  { src: `${AKI_CDN}/photo5.jpg`,  title: 'My Beautiful Girl 💄',     desc: 'Ang ganda mo, parang hindi totoo' },
-  { src: `${AKI_CDN}/photo6.jpg`,  title: 'Queen in Red 🔴',          desc: 'Red is definitely YOUR color, baby' },
-  { src: `${AKI_CDN}/photo7.jpg`,  title: 'Sunset With Her 🌅',       desc: "The most beautiful view — and it wasn't the sunset" },
-  { src: `${AKI_CDN}/photo8.jpg`,  title: 'Beach Day 🌊',             desc: 'Carefree and gorgeous by the shore' },
-  { src: `${AKI_CDN}/photo9.jpg`,  title: 'My Fashionista 👗',        desc: 'Sabi ko na, crop top queen ka talaga' },
-  { src: `${AKI_CDN}/photo10.jpg`, title: 'Us 💕',                    desc: 'My favorite mirror selfie of us' },
-  { src: `${AKI_CDN}/photo11.jpg`, title: 'Together 🧡',              desc: 'Every moment with you is my favorite' },
-  { src: `${AKI_CDN}/photo12.jpg`, title: 'My Favorite Us 🩷',        desc: 'I never want to let you go' },
-  { src: `${AKI_CDN}/photo13.jpg`, title: 'Silly Moments 😄',         desc: 'The chaotic, funny moments I treasure most' },
-  { src: `${AKI_CDN}/photo14.jpg`, title: 'Everyday With You 🖤',     desc: 'Even the ordinary days are special with you' },
-];
-
-export const ML_HEROES = [
-  { emoji: '👼', name: 'Angela', role: 'Support · Her Main', star: '★ Senior Title · 54 Matches · Angela No.1 San Pedro East' },
-  { emoji: '🌿', name: 'Estes',  role: 'Support · Healer',   star: '★ Rattan Dragon skin' },
-  { emoji: '🎋', name: 'Kagura', role: 'Mage · Assassin',    star: '★ Dragon Maiden skin' },
-  { emoji: '🌼', name: 'Floryn', role: 'Support · Roamer',   star: '★ San Pedro East Title' },
-  { emoji: '💀', name: 'Vexana', role: 'Mage · Undead',      star: '★ Lucent Beacon skin' },
-];
-
-export const ML_SHOTS = [
-  { src: `${AKI_CDN}/ml1.jpg`,  cap: 'Duo queue — waiting for the match together 🎮' },
-  { src: `${AKI_CDN}/ml2.jpg`,  cap: 'Match history — she carries every single game 🏆' },
-  { src: `${AKI_CDN}/ml3.jpg`,  cap: 'Pre-game lobby — team assembled and ready' },
-  { src: `${AKI_CDN}/ml4.jpg`,  cap: 'Estes + Vexana — our duo setup 💜' },
-  { src: `${AKI_CDN}/ml5.jpg`,  cap: 'Angela Senior Title — Pangasinan No.26 ⭐' },
-  { src: `${AKI_CDN}/ml6.jpg`,  cap: 'VICTORY! MVP 9.8 — surpassed 77.3% of all players 🔥' },
-  { src: `${AKI_CDN}/ml7.jpg`,  cap: "Dragon Maiden Kagura + K' Gusion — our signature combo" },
-  { src: `${AKI_CDN}/ml8.jpg`,  cap: 'Kagura + Gusion — stylish duo as always 💕' },
-  { src: `${AKI_CDN}/ml9.jpg`,  cap: 'Early game start — together from second one' },
-  { src: `${AKI_CDN}/ml10.jpg`, cap: 'Jollibee emote unlocked — "Jollibee, ano tara?" 🍟😂' },
-  { src: `${AKI_CDN}/ml11.jpg`, cap: "Angela Summer Vibes + K' Gusion — too swag 😎" },
-  { src: `${AKI_CDN}/ml12.jpg`, cap: '"ang gulo mo nmn nag ISS AKO HAHAHA" 😂' },
-  { src: `${AKI_CDN}/ml13.jpg`, cap: 'Teamfight — she always has my back 💪' },
-  { src: `${AKI_CDN}/ml14.jpg`, cap: '-ash always online — always there for me 🏠' },
-  { src: `${AKI_CDN}/ml15.jpg`, cap: 'Pushing the lane side by side 💫' },
-  { src: `${AKI_CDN}/ml16.jpg`, cap: "She heals me when I'm down — in-game and in life 🌿" },
-  { src: `${AKI_CDN}/ml17.jpg`, cap: 'Angela + Floryn San Pedro East titles 🏅' },
-  { src: `${AKI_CDN}/ml18.jpg`, cap: "Her Angela following me — that's us in real life too 💕" },
-  { src: `${AKI_CDN}/ml19.jpg`, cap: 'Another memory worth keeping forever 🎮💕' },
 ];

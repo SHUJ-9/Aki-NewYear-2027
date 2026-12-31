@@ -1,9 +1,10 @@
-# For Aki — New Year 2027 (Pro Programmer DSP Edition)
+# For Aki — New Year 2027 (Pro Programmer DSP Edition · v2.0)
 
-A New Year 2027 special edition crafted for **Sharielle Kirsten (Aki)**, built with a **real-time Web Audio API 2048-pt FFT DSP visualizer**, **60fps physics fireworks waiting countdown**, **audio-synced letter-by-letter OS dialog stack** with **8 custom glossy animated emojis**, and **Memories + Mobile Legends Duo** tabs — fully responsive across PC and mobile.
+A streamlined, zero-image, **60fps mobile-optimized** New Year 2027 experience crafted for **Sharielle Kirsten (Aki)**.
 
 - **Soundtrack:** *You Are The One* — Serenity (Original Male Version, seamless verse-to-chorus loop)
 - **Secret Word:** `MAHAL AKI` / `MAHAL` / `AKI`
+- **Engine:** Web Audio API 2048-pt FFT · 60fps Mobile Physics Fireworks · Audio-Synced Letter Typewriter · Persistent Layered OS Dialogs · 8 Custom Glossy Animated Emojis
 - **Built by:** `~Jush :)`
 
 ## Quick Start (Local PC)
