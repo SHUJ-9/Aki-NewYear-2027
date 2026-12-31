@@ -439,9 +439,9 @@ function syncLockUI() {
 }
 
 function updateNewYearCountdown() {
-  if (state.stage !== 'waiting' || state.dropInterval) return;
+  if ((state.stage !== 'waiting' && state.stage !== 'pure') || state.dropInterval) return;
   const diff = TARGET_MIDNIGHT_MS - Date.now();
-  syncLockUI();
+  if (state.stage === 'waiting') syncLockUI();
 
   if (diff <= 0) {
     cdD.textContent = '00';
@@ -451,11 +451,15 @@ function updateNewYearCountdown() {
     waitingStatusText.textContent = '🎆 HAPPY NEW YEAR 2027, AKI!';
     if (!state.midnightAutoTriggered) {
       state.midnightAutoTriggered = true;
+      waitingOverlay.classList.remove('hidden');
+      btnExitPure.classList.add('hidden');
+      state.stage = 'waiting';
       startFiveSecondDrop();
     }
     return;
   }
 
+  if (state.stage !== 'waiting') return;
   waitingStatusText.textContent = 'WAITING FOR 2027 · TAP SKY FOR FIREWORKS';
   cdD.textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
   cdH.textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
