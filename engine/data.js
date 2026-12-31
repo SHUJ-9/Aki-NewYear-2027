@@ -3,7 +3,7 @@
  * Streamlined, zero-image, 60fps mobile-optimized architecture.
  */
 
-export const PASSWORDS = ['MAHAL AKI', 'MAHAL', 'AKI'];
+export const PASSWORDS = ['AKI', 'ASAWA', 'AKI ASAWA', 'ASAWA AKI'];
 
 export const TRACK_META = {
   title: 'You Are The One',

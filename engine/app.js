@@ -514,7 +514,7 @@ function attemptUnlock() {
     startAudioStream();
     enterWaitingRoom();
   } else {
-    authErr.textContent = 'Hint: tawagan natin ♥ (MAHAL AKI)';
+    authErr.textContent = 'Hint: tawagan natin ♥ (aki / asawa)';
     secretInput.focus();
   }
 }
